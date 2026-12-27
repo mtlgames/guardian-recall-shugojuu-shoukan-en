@@ -10,7 +10,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Warp:     `python -X utf8 $SKILL/scripts/emu.py build/disc<N>/<cue> --out work/qa/warp --sav tools/debug/cards/sys.mcd --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 4600 --sheet` (scenes + their disc: `tools/debug/scenes.tsv`, written by `tools/debug/mk_scenes.py`; never ask the user to play to a scene)
 - Regen:    `python -X utf8 tools/debug/regen.py [--only NAME..] [--orig]` (every scene from a cold boot: sheets in work/qa/warp/, states in work/states/)
 - Release:  `python -X utf8 tools/release.py` (xdelta per .bin + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py`
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"`
 
 ## Paths
 - Original discs: `rom/Guardian Recall - Shugojuu Shoukan (Japan) (Disc N).bin/.cue` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`).
