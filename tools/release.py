@@ -6,13 +6,14 @@ Stops at the first failure: check.py -> build.py (plain: no --qa/--marker, so no
 tools/jp_scan.py -> qa_gate check on every work/qa/**/manifest.tsv (each records the build its tour ran on, so a
 build nobody toured fails here: re-run the tour, `qa_gate init --build`, verdicts) -> textcover -> docs/polish.md all
 ticked -> no template placeholder in README.md -> xdelta3 per disc (-B image size), re-applied to the original and
-compared -> release/<SLUG>_v<VERSION>.zip (patches + README.txt, stored). Refuses to overwrite an existing
+compared, patchaudit.py (no original data; size limit D22) -> release/<SLUG>_v<VERSION>.zip (patches + README.txt, stored). Refuses to overwrite an existing
 version's zip without --force.
 """
 import hashlib
 import re
 import subprocess
 import sys
+import tempfile
 import zipfile
 import zlib
 from pathlib import Path
@@ -23,11 +24,12 @@ from skill import SKILL  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
 S = Path(SKILL) / "scripts"
-VERSION = "1.2"
+VERSION = "1.3"
 SLUG = "Guardian_Recall_Shugojuu_Shoukan_EN"
 XDELTA = ROOT / "tools/xdelta/xdelta3-3.1.0-x86_64.exe"
 ORIG = "rom/Guardian Recall - Shugojuu Shoukan (Japan) (Disc {}).bin"
 BUILT = "build/disc{0}/Guardian Recall - Shugojuu Shoukan (English) (Disc {0}).bin"
+MAX_CARRY_MB = 175  # per disc, owner's ruling D22: re-encoded movies (burned-in subtitles, staff credits) only
 PLACEHOLDER = re.compile(r"<(Game title|platform|publisher|year|repo|file|size|sha1|game|ext)>|<[A-Z][a-z]+ / ")
 
 
@@ -47,6 +49,17 @@ def sums(path):
             md5.update(chunk)
             sha1.update(chunk)
     return {"size": Path(path).stat().st_size, "crc": f"{crc:08X}", "md5": md5.hexdigest(), "sha1": sha1.hexdigest()}
+
+
+def carried_outside_movies(orig, patch, built):
+    """MB the patch carries of its own anywhere but in the STR movies."""
+    sys.path.append(str(S))
+    import patchaudit
+    with tempfile.TemporaryDirectory() as tmp:
+        per, scratch = patchaudit.carried_xdelta(str(XDELTA), orig, patch, built, tmp)
+        scratch.unlink()
+    movies = sum(n for n, path in patchaudit.by_file(built, per) if path.startswith("/STR/"))
+    return (sum(per) - movies) / (1 << 20)
 
 
 def main():
@@ -88,6 +101,10 @@ def main():
         back.unlink()
         if a != b:
             sys.exit(f"disc {n}: re-applied patch differs from the build")
+        run(PY + [S / "patchaudit.py", orig, patch, "--built", built, "--max-carry", MAX_CARRY_MB, "--xdelta", XDELTA])
+        rest = carried_outside_movies(orig, patch, built)
+        if rest > 16:
+            sys.exit(f"disc {n}: the patch carries {rest:.1f} MB outside /STR; D22 allows the larger size for movies only")
         info[n] = (sums(orig), b)
         patches.append(patch)
         print(f"disc {n}: patch {patch.stat().st_size} bytes, re-applied = build (sha1 {b['sha1']})")

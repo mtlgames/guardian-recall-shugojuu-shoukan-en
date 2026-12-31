@@ -46,6 +46,8 @@ Tested in PCSX-Redux with the SCPH-5500 BIOS, both discs, from a cold boot.
 
 Changes
 -------
+v1.3  Movie subtitles: 30 missing lines added and 40 corrected in 20 movies, including the "dream" line in the
+      opening movie. The lines were checked with speech recognition and the game's script, not by ear.
 v1.2  Smooth letters on chapter and location title cards (no black specks); much smaller patch.
 v1.1  English subtitles in every voiced movie (story movies, summons, epilogues), timed to the voice.
 v1.0  First release.

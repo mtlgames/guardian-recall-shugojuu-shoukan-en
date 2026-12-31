@@ -42,7 +42,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   backgrounds; DEAD 16 -> 231 MB, i-dots lost on q=1 frames; **DEAD 8 -> 124 + 160 MB (284 MB, -41%)**, visual
   QA clean (84 sheets, credits re-shot in the emulator). The 50-sector layout shift costs ~nothing (xdelta copes);
   disc 2's extra is STAFF.STR.
-  **(33) 2026-12-31 Movie subtitle fixes (player report: 夢 in the opening had no subtitle; not released):** all 45
+  **(33) 2026-12-31 Movie subtitle fixes (player report: 夢 in the opening had no subtitle; released as v1.3, D23):** all 45
   voiced movies re-checked against Whisper large-v3 with VAD on and off, tinyasr, and short-clip re-runs + wav2vec2 on
   every suspect line; 20 movies changed, 30 lines added, 40 corrected (wrong text, or shown 1-21 s early). New rows'
   starts snapped with fmv_sync.py's rules; untouched rows are v1.2's. Nobody has checked these by ear. **Doubtful,
@@ -52,6 +52,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   ("Go!") has no subtitle (VAD-off runs only) and 87.2 s "Anan, wait!" rests on a garbled name (アウム/アオム); M1515
   2.7 s a jeer (ビルビルイェーイ) runs under "You coward!"; wordless screams,
   laughs and moans (M1015 45 s, M3115 7 s, M09A15 37 s) have no subtitle.
+  **v1.3 QA:** all 20 changed movies played in the emulator from OPTION > Event Replay (its "Movie:" entries play one
+  STR each; unlock.mcd, ovl:16 route, N times down), 73/73 changed rows right, sheets + verdicts work/qa/fmv_vqa.
+  The v1.2 coverage logs had been cleaned, so textcover was swept again from nothing: `sh tools/debug/cover_all.sh`
+  (about an hour): 7355/7696 shown, 341 waived, 0 failing. release.py now runs patchaudit.py (D22: 175 MB per disc
+  for /STR, 16 MB for the rest). **Not done for v1.3:** an agent playthrough of every chapter (waived by the
+  user for this release only, D24; only STR files differ from v1.2, checked sector by sector).
   **v1.2 released (D20):** card fixes + patch shrink; fmv_vqa + vqa d1/d2/s1/s2 waived for the new build (reason in
   manifest.tsv.waive). Audit of the other ink->index sites (title copyright, disc-swap words, condition cards g18):
   smooth on screen, no change (shots work/qa/audit_en vs audit_jp).
