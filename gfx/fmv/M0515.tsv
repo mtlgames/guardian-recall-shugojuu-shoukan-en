@@ -2,7 +2,8 @@ start	end	ja	en
 3.90	4.20	ゆっこ!	Yukko!
 6.18	11.71	日本は滅亡するの。私たち、破壊と死によって救いを得るのよ。	Japan will perish. Through destruction and death, we shall find salvation.
 11.71	13.71	ゆっこ!私こんなつもりじゃ!	Yukko! I never meant for this...!
-13.91	22.16	ミサト、私、やっと終わるのね。私、ずっと死にたかった。	Misato... It's finally over. I've wanted to die for so long.
+13.80	17.65	マユちゃん、血…あの人、血出てるよ。止まらないよ。	Mayu-chan, blood... She's bleeding! It won't stop!
+18.59	23.54	ミサト、私、やっと終わるのね。私、ずっと死にたかった。	Misato... It's finally over. I've wanted to die for so long.
 24.13	27.46	ゆっこ、どうして?なんでよ!わけわかんないよ!	Yukko, why? Why!? I don't understand!
 28.58	31.29	ミサトは、おじさんの仇を討ったんだよ。	Misato, you avenged your father.
 31.29	32.91	え?嘘よ。	What? You're lying.
@@ -20,11 +21,15 @@ start	end	ja	en
 56.70	57.27	気がついたら	and suddenly,
 57.63	58.67	みんな死んでた	everyone was dead.
 59.33	61.57	私の両親もおじさんも	My parents, and your father too...
-62.05	67.10	私の守護獣に苦しかった	crushed by my Guardian.
+62.05	63.10	私の守護獣に…	killed by my Guardian.
+64.10	64.70	ユッコ!	Yukko!
+64.75	66.80	苦しかった	It hurt so much.
 67.94	68.90	でもやっと終わる	But now it's finally over.
 70.18	71.17	ごめんねミサト	I'm sorry, Misato.
 71.71	73.81	でも最後に会えてよかった	But I'm glad I saw you one last time.
-73.81	77.06	父は学者だった	My father was a scientist.
+75.40	78.60	ユッコ!ユッコ!ユッコ!ユッコ!	Yukko! Yukko! Yukko!
+80.85	83.10	やだよ…こんなの嫌だ…	No... I don't want this!
+87.10	89.60	父は…父は学者だった	My father... My father was a scientist.
 90.72	93.34	エグバドへの協力をずっと拒んでいたのは知ってた	I knew he'd always refused to cooperate with the Egubado.
 93.34	95.18	そしてあの日	And then, that day,
 96.06	97.22	学校から帰ってきたら	when I got home from school,
@@ -37,4 +42,4 @@ start	end	ja	en
 111.02	113.52	ずっとペクバトがやったんだって	All this time, I thought the Egubado did it,
 114.21	115.94	ユッコの家族まで巻き添えにして	and dragged your family down with mine.
 116.51	117.38	そう思ってたの?	That's what I believed...
-119.39	119.81	こんなのって	How can this...
+119.39	120.80	こんなのって…こんなのって…	How can this... How can this be...?

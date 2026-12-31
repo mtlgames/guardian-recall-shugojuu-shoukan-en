@@ -42,6 +42,16 @@ Updated at the end of every session. Keep it to what the next session needs; his
   backgrounds; DEAD 16 -> 231 MB, i-dots lost on q=1 frames; **DEAD 8 -> 124 + 160 MB (284 MB, -41%)**, visual
   QA clean (84 sheets, credits re-shot in the emulator). The 50-sector layout shift costs ~nothing (xdelta copes);
   disc 2's extra is STAFF.STR.
+  **(33) 2026-12-31 Movie subtitle fixes (player report: 夢 in the opening had no subtitle; not released):** all 45
+  voiced movies re-checked against Whisper large-v3 with VAD on and off, tinyasr, and short-clip re-runs + wav2vec2 on
+  every suspect line; 20 movies changed, 30 lines added, 40 corrected (wrong text, or shown 1-21 s early). New rows'
+  starts snapped with fmv_sync.py's rules; untouched rows are v1.2's. Nobody has checked these by ear. **Doubtful,
+  left as they were, for the owner:** M0115 22.8 s the PA repeats the evacuation call under Mayu's line (one run
+  only); M2115 47.5 s "Tch." may be "Jin" (ジン); M20C15 42.1 s "I see." may be spoken 1-2 s earlier; M4115 9.3 s
+  すぐ行くわ ("I'll be right there") would fit the scene better as すぐ来るわ ("They'll be here"); M1315 84.6 s 行け!
+  ("Go!") has no subtitle (VAD-off runs only) and 87.2 s "Anan, wait!" rests on a garbled name (アウム/アオム); M1515
+  2.7 s a jeer (ビルビルイェーイ) runs under "You coward!"; wordless screams,
+  laughs and moans (M1015 45 s, M3115 7 s, M09A15 37 s) have no subtitle.
   **v1.2 released (D20):** card fixes + patch shrink; fmv_vqa + vqa d1/d2/s1/s2 waived for the new build (reason in
   manifest.tsv.waive). Audit of the other ink->index sites (title copyright, disc-swap words, condition cards g18):
   smooth on screen, no change (shots work/qa/audit_en vs audit_jp).
