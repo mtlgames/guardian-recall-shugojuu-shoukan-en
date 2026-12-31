@@ -52,6 +52,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   ("Go!") has no subtitle (VAD-off runs only) and 87.2 s "Anan, wait!" rests on a garbled name (アウム/アオム); M1515
   2.7 s a jeer (ビルビルイェーイ) runs under "You coward!"; wordless screams,
   laughs and moans (M1015 45 s, M3115 7 s, M09A15 37 s) have no subtitle.
+  **v1.3 published 2027-01-01** (tag v1.3 = 71f97ec, zip sha1 63c89dd1..): downloaded again from GitHub, both patches
+  applied to rom/ = the tested build (disc 1 sha1 7487874f.., disc 2 aa2a8874..).
   **v1.3 QA:** all 20 changed movies played in the emulator from OPTION > Event Replay (its "Movie:" entries play one
   STR each; unlock.mcd, ovl:16 route, N times down), 73/73 changed rows right, sheets + verdicts work/qa/fmv_vqa.
   The v1.2 coverage logs had been cleaned, so textcover was swept again from nothing: `sh tools/debug/cover_all.sh`
